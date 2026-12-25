@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Measurement Sheet: Printable, With a Will-It-Fit Check</title><meta name="description" content="A one-page room measuring sheet to print and fill in, plus a quick check that tells you if a piece of furniture will fit.">
+<style>
+:root{--a:#7a4b2a;--ink:#23272b;--soft:#f5f3ef;--line:#d9d4cb}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 Georgia,serif;color:var(--ink);background:#fff}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}h1{font-size:2rem;line-height:1.2;margin:0 0 12px}h2{font-size:1.3rem;margin:36px 0 8px}
+a{color:var(--a)}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+input,textarea,select{font:inherit;padding:8px;border:1px solid #8a857c;border-radius:4px;width:100%;background:#fff;color:inherit}
+button{font:inherit;padding:10px 18px;border:0;border-radius:4px;background:var(--a);color:#fff;cursor:pointer}label{display:block}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem}
+@media print{.noprint{display:none!important}main{padding:0;max-width:none}body{font-size:12pt}}
+.fit{background:var(--soft);padding:18px;border-radius:6px;margin:16px 0}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#r{font-weight:bold;margin:14px 0 0;min-height:1.6em}
+.grid{height:4.2in;border:1px solid #999;background-image:linear-gradient(#ddd 1px,transparent 1px),linear-gradient(90deg,#ddd 1px,transparent 1px);background-size:.25in .25in;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+td{height:2.2em}@media(max-width:520px){.g{grid-template-columns:1fr}}</style></head><body><main>
+<h1>Room measurement sheet</h1>
+<div class="noprint"><p>Print this page, take a tape measure around the room once, and keep the sheet on your phone as a photo. Next time you see a dresser you love, you'll know.</p><p><button id="p">Print the sheet</button></p></div>
+<p>Room: ____________________ &nbsp; Date: ______________ &nbsp; Ceiling height: ____________</p>
+<table><tr><th>Wall</th><th style="width:16%">Length</th><th>Windows and doors: width, and distance from the corner</th><th>Outlets, vents, switches</th></tr><tr><td>Wall 1 (door wall)</td><td></td><td></td><td></td></tr><tr><td>Wall 2</td><td></td><td></td><td></td></tr><tr><td>Wall 3</td><td></td><td></td><td></td></tr><tr><td>Wall 4</td><td></td><td></td><td></td></tr></table>
+<table><tr><th>Getting it in the house</th><th>Width</th><th>Height</th></tr><tr><td>Front door, open, at the narrowest point</td><td></td><td></td></tr><tr><td>Hallway or stairs</td><td></td><td></td></tr><tr><td>Door to this room</td><td></td><td></td></tr></table>
+<h2>Sketch (one square = ______)</h2><div class="grid"></div>
+<div class="noprint"><h2>Will it fit?</h2><p>All in inches. Leave a line empty if it doesn't matter.</p>
+<div class="fit"><div class="g"><label>Your space: width<input id="a1" type="number" min="0" step="any"></label><label>depth<input id="a2" type="number" min="0" step="any"></label><label>height<input id="a3" type="number" min="0" step="any"></label>
+<label>The piece: width<input id="b1" type="number" min="0" step="any"></label><label>depth<input id="b2" type="number" min="0" step="any"></label><label>height<input id="b3" type="number" min="0" step="any"></label></div><p id="r" role="status"></p></div>
+<h2>Measuring tips that save a return trip</h2>
+<ul><li>Measure each wall down low and up high. Old houses are rarely square, so write down the smaller number.</li><li>Mark which way each door swings. A door that opens into the room takes floor space.</li><li>Measure the baseboard's thickness too. It is why a bookcase won't sit flat against the wall.</li><li>Tape the outline of the piece on the floor and live with it for a day. It costs nothing and tells you more than a number.</li></ul>
+<p>Measuring a shelf or cabinet instead? Use <a href="https://dreamsofahome.com/articles/measure-before-you-buy-shelf-organizers/">Measure Before You Buy</a>.</p></div>
+<footer class="noprint">Made by <a href="https://dreamsofahome.com/">Dreams of a Home</a>, ideas for making the most of the home you have. </footer>
+<script>
+const v=i=>{const x=document.getElementById(i).value;return x===''?null:+x},r=document.getElementById('r');
+function go(){const n=['Width','Depth','Height'],out=[];let bad=false,tight=false;
+n.forEach((k,i)=>{const a=v('a'+(i+1)),b=v('b'+(i+1));if(a===null||b===null)return;const d=Math.round((a-b)*100)/100;if(d<0){bad=true;out.push(`${k}: ${-d} inches too big`)}else{if(d<1)tight=true;out.push(`${k}: ${d} inches to spare`)}});
+r.textContent=!out.length?'':(bad?'It won\'t fit. ':tight?'It fits, but only just. ':'It fits. ')+out.join('. ')+'.'}
+document.querySelectorAll('.fit input').forEach(e=>e.addEventListener('input',go));document.getElementById('p').addEventListener('click',()=>print());
+</script>
+</main></body></html>
